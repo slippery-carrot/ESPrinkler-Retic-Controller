@@ -1831,7 +1831,7 @@ sensor:
     lambda: |-
       auto sprinkler = id(esprinkler_prog1);
       // One enabled-zone pass, multiplied by the repeat count + initial pass.
-      return static_cast<float>(sprinkler->total_cycle_time_enabled_valves()) *
+      return sprinkler->total_cycle_time_enabled_valves() *
              (1.0f + sprinkler->repeat().value_or(0));
 
   - platform: template
@@ -1845,7 +1845,7 @@ sensor:
     update_interval: $sensor_update_frequency
     lambda: |-
       // Includes the current zone, later zones and remaining repeats.
-      return static_cast<float>(id(esprinkler_prog1).time_remaining_current_operation().value_or(0));
+      return id(esprinkler_prog1).time_remaining_current_operation().value_or(0);
 
   - platform: template
     name: "Program 1 Current Zone Remaining Time"
@@ -1858,7 +1858,7 @@ sensor:
     update_interval: $sensor_update_frequency
     lambda: |-
       // The current zone's countdown, or zero while no valve is active.
-      return static_cast<float>(id(esprinkler_prog1).time_remaining_active_valve().value_or(0));
+      return id(esprinkler_prog1).time_remaining_active_valve().value_or(0);
 
   # Program 2
   - platform: template
@@ -1873,7 +1873,7 @@ sensor:
     lambda: |-
       auto sprinkler = id(esprinkler_prog2);
       // One enabled-zone pass, multiplied by the repeat count + initial pass.
-      return static_cast<float>(sprinkler->total_cycle_time_enabled_valves()) *
+      return sprinkler->total_cycle_time_enabled_valves() *
              (1.0f + sprinkler->repeat().value_or(0));
 
   - platform: template
@@ -1887,7 +1887,7 @@ sensor:
     update_interval: $sensor_update_frequency
     lambda: |-
       // Includes the current zone, later zones and remaining repeats.
-      return static_cast<float>(id(esprinkler_prog2).time_remaining_current_operation().value_or(0));
+      return id(esprinkler_prog2).time_remaining_current_operation().value_or(0);
 
   - platform: template
     name: "Program 2 Current Zone Remaining Time"
@@ -1900,7 +1900,7 @@ sensor:
     update_interval: $sensor_update_frequency
     lambda: |-
       // The current zone's countdown, or zero while no valve is active.
-      return static_cast<float>(id(esprinkler_prog2).time_remaining_active_valve().value_or(0));
+      return id(esprinkler_prog2).time_remaining_active_valve().value_or(0);
 
   # Program 3
   - platform: template
@@ -1915,7 +1915,7 @@ sensor:
     lambda: |-
       auto sprinkler = id(esprinkler_prog3);
       // One enabled-zone pass, multiplied by the repeat count + initial pass.
-      return static_cast<float>(sprinkler->total_cycle_time_enabled_valves()) *
+      return sprinkler->total_cycle_time_enabled_valves() *
              (1.0f + sprinkler->repeat().value_or(0));
 
   - platform: template
@@ -1929,7 +1929,7 @@ sensor:
     update_interval: $sensor_update_frequency
     lambda: |-
       // Includes the current zone, later zones and remaining repeats.
-      return static_cast<float>(id(esprinkler_prog3).time_remaining_current_operation().value_or(0));
+      return id(esprinkler_prog3).time_remaining_current_operation().value_or(0);
 
   - platform: template
     name: "Program 3 Current Zone Remaining Time"
@@ -1942,7 +1942,7 @@ sensor:
     update_interval: $sensor_update_frequency
     lambda: |-
       // The current zone's countdown, or zero while no valve is active.
-      return static_cast<float>(id(esprinkler_prog3).time_remaining_active_valve().value_or(0));
+      return id(esprinkler_prog3).time_remaining_active_valve().value_or(0);
 
   # Expose the currently running zone as a number (0 = None)
   - platform: template
