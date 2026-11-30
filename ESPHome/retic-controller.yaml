@@ -2662,7 +2662,7 @@ script:
                 ESP_LOGW("scheduler", "P1 skipped: clock is not valid");
                 return false;
               }
-              const int64_t minute = static_cast<int64_t>(now.timestamp) / 60;
+              const int64_t minute = now.timestamp / 60;
               if (id(prog1_last_scheduled_start_minute) == minute) {
                 ESP_LOGI("scheduler", "P1 skipped: already started in this minute");
                 return false;
@@ -2727,7 +2727,7 @@ script:
                 ESP_LOGW("scheduler", "P2 skipped: clock is not valid");
                 return false;
               }
-              const int64_t minute = static_cast<int64_t>(now.timestamp) / 60;
+              const int64_t minute = now.timestamp / 60;
               if (id(prog2_last_scheduled_start_minute) == minute) {
                 ESP_LOGI("scheduler", "P2 skipped: already started this minute");
                 return false;
@@ -2789,7 +2789,7 @@ script:
                 ESP_LOGW("scheduler", "P3 skipped: clock is not valid");
                 return false;
               }
-              const int64_t minute = static_cast<int64_t>(now.timestamp) / 60;
+              const int64_t minute = now.timestamp / 60;
               if (id(prog3_last_scheduled_start_minute) == minute) {
                 ESP_LOGI("scheduler", "P3 skipped: already started this minute");
                 return false;
